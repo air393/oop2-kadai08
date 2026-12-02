@@ -1,3 +1,4 @@
+from datetime import datetime
 from flask import Flask, request, render_template
 import random  # ランダムデータ作成のためのライブラリ
 
@@ -49,7 +50,7 @@ def janken_play():
         # リストの中からランダムに選ぶ
         cpu = random.choice(["rock", "scissor", "paper"])
 
-    # 勝敗フラグ（プレイヤーが勝った場合のみ True）
+    # プレイヤーが勝った場合のみ True
     is_win = False
 
     # じゃんけん処理
@@ -84,6 +85,26 @@ def janken_play():
         hand=hand,
         cpu=cpu,
         is_win=is_win,
+    )
+
+
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+# 5. 占いデータ送信先と占い結果表示画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    birthday_str = request.form.get("birthday", "").strip()
+    name = request.form.get("name", "").strip()
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        birthday=birthday_str,
+        rank=1,
+        result_message="準備中",
     )
 
 
